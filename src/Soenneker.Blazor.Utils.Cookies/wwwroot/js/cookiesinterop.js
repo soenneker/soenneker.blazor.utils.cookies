@@ -5,23 +5,24 @@ function parseCookies() {
     if (!str)
         return result;
 
-    const pairs = str.split(";");
-
-    for (const part of pairs) {
-        const eq = part.indexOf("=");
-
-        if (eq === -1)
-            continue;
-
-        const name = decode(part.slice(0, eq).trim());
-        const value = decode(part.slice(eq + 1).trim());
-        result[name] = value;
+    let start = 0;
+    let eq = str.indexOf("=");
+    while (eq !== -1) {
+        let end = str.indexOf(";", start);
+        if (end === -1) end = str.length;
+        if (eq < end) {
+            const name = decode(str.slice(start, eq).trim());
+            result[name] = decode(str.slice(eq + 1, end).trim());
+            eq = str.indexOf("=", end + 1);
+        }
+        start = end + 1;
     }
 
     return result;
 }
 
 function decode(value) {
+    if (!value.includes("%")) return value;
     try {
         return decodeURIComponent(value);
     } catch {
