@@ -18,4 +18,20 @@ public sealed class CookiesUtilTests : HostedUnitTest
     {
 
     }
+
+    [Test]
+    public void Custom_options_keep_validation_and_default_path()
+    {
+        var options = new Dtos.CookieOptions { Domain = "invalid;domain" };
+        try
+        {
+            _ = _blazorlibrary.Set("name", "value", options);
+        }
+        catch (System.ArgumentException) when (options.Path == "/")
+        {
+            return;
+        }
+
+        throw new System.InvalidOperationException();
+    }
 }

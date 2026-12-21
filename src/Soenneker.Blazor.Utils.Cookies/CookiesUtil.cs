@@ -48,8 +48,10 @@ public sealed class CookiesUtil : ICookiesUtil
         ValidateName(name);
         ArgumentNullException.ThrowIfNull(value);
 
-        options ??= new CookieOptions();
-        NormalizeOptions(options);
+        if (options is null)
+            options = new CookieOptions { Path = "/" };
+        else
+            NormalizeOptions(options);
 
         return _cookiesInterop.Set(name, value, options, cancellationToken);
     }
@@ -61,9 +63,9 @@ public sealed class CookiesUtil : ICookiesUtil
 
         var options = new CookieOptions
         {
+            Path = "/",
             Expires = expires
         };
-        NormalizeOptions(options);
 
         return _cookiesInterop.Set(name, value, options, cancellationToken);
     }
@@ -78,9 +80,9 @@ public sealed class CookiesUtil : ICookiesUtil
 
         var options = new CookieOptions
         {
+            Path = "/",
             MaxAge = maxAge
         };
-        NormalizeOptions(options);
 
         return _cookiesInterop.Set(name, value, options, cancellationToken);
     }
@@ -98,8 +100,10 @@ public sealed class CookiesUtil : ICookiesUtil
     {
         ValidateName(name);
 
-        options ??= new CookieOptions();
-        NormalizeOptions(options);
+        if (options is null)
+            options = new CookieOptions { Path = "/" };
+        else
+            NormalizeOptions(options);
 
         return _cookiesInterop.Remove(name, options, cancellationToken);
     }
