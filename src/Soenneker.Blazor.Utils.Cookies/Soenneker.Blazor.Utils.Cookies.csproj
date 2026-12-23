@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1974" />
-        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.868" />
+        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.869" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.186" PrivateAssets="all" />
